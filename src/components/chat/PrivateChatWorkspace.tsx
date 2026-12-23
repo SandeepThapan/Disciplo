@@ -331,7 +331,7 @@ export function PrivateChatWorkspace({
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
             Private Chat
           </h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-foreground-secondary">
@@ -402,7 +402,7 @@ export function PrivateChatWorkspace({
       {/* Incoming Requests */}
       {incomingRequests.length > 0 ? (
         <Card className="space-y-2.5 border-accent/25 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+          <p className="text-[13px] font-semibold text-accent">
             Incoming Chat Requests ({incomingRequests.length})
           </p>
           {incomingRequests.map((req) => (
@@ -445,7 +445,7 @@ export function PrivateChatWorkspace({
             mobileShowChat ? 'hidden lg:block' : 'block'
           }`}
         >
-          <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-muted">
+          <p className="px-2 pb-2 text-[13px] font-semibold text-foreground-secondary">
             Chats ({threads.length})
           </p>
           {threads.length === 0 ? (
@@ -480,7 +480,7 @@ export function PrivateChatWorkspace({
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${
                         thread.status === 'accepted'
                           ? 'bg-success-subtle text-success'
                           : thread.status === 'declined'
@@ -604,7 +604,7 @@ export function PrivateChatWorkspace({
                                 {msg.body}
                               </p>
                               <p
-                                className={`mt-1 text-[10px] ${
+                                className={`mt-1 text-[11px] ${
                                   isMine
                                     ? 'text-accent-foreground/75'
                                     : 'text-muted'

@@ -53,11 +53,11 @@ export function HabitCard({
 
   return (
     <div
-      className={`group relative rounded-xl border bg-surface p-4 transition-colors ${
-        isCompleted ? 'border-success/40 bg-success-subtle/20' : 'border-border'
+      className={`rounded-2xl border border-border p-3.5 transition-colors sm:p-4 ${
+        isCompleted ? 'bg-surface/50' : 'bg-surface'
       }`}
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-2 sm:gap-4">
         <div className="flex min-w-0 flex-1 items-start gap-3.5">
           {habit.habitType === 'boolean' ? (
             <button
@@ -65,86 +65,86 @@ export function HabitCard({
               disabled={busy || habit.isArchived}
               onClick={() => onToggleBoolean(item)}
               aria-label={`Mark ${habit.title} ${isCompleted ? 'incomplete' : 'complete'}`}
-              className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors disabled:opacity-50 ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition-colors disabled:opacity-50 ${
                 isCompleted
                   ? 'border-transparent text-white'
-                  : 'border-border-strong bg-surface hover:border-accent'
+                  : 'bg-surface text-transparent hover:bg-surface-muted'
               }`}
-              style={isCompleted ? { backgroundColor: habit.color } : undefined}
+              style={
+                isCompleted
+                  ? { backgroundColor: habit.color }
+                  : { borderColor: habit.color }
+              }
             >
-              {isCompleted ? <Check className="h-4 w-4 stroke-[2.5]" /> : null}
+              {isCompleted ? <Check className="h-5 w-5 stroke-[3]" /> : null}
             </button>
           ) : (
             <span
-              className="mt-1.5 h-3 w-3 shrink-0 rounded-full"
-              style={{ backgroundColor: habit.color }}
-            />
+              aria-hidden="true"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+              style={{
+                background: `conic-gradient(${habit.color} ${progressPct}%, rgb(var(--color-surface-muted)) 0)`,
+              }}
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-[11px] font-semibold tabular-nums text-foreground">
+                {isCompleted ? (
+                  <Check className="h-4 w-4 stroke-[3]" />
+                ) : (
+                  `${progressPct}%`
+                )}
+              </span>
+            </span>
           )}
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3
-                className={`text-sm font-semibold ${
+                className={`text-[15px] font-semibold ${
                   isCompleted
-                    ? 'text-foreground line-through decoration-muted/60'
+                    ? 'text-muted'
                     : 'text-foreground'
                 }`}
               >
                 {habit.title}
               </h3>
 
-              <span className="rounded-md border border-border bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-foreground-secondary">
+              <span className="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs text-foreground-secondary">
                 {categoryLabel}
               </span>
 
               {!isScheduledForDate && !habit.isArchived ? (
-                <span className="rounded-md border border-border px-2 py-0.5 text-[11px] text-muted">
+                <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted">
                   Rest day
                 </span>
               ) : null}
             </div>
 
             {habit.description ? (
-              <p className="mt-1 text-xs text-foreground-secondary">
+              <p className="mt-0.5 text-[13px] text-foreground-secondary">
                 {habit.description}
               </p>
             ) : null}
 
-            <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted">
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
               <span>{formatFrequencySummary(habit)}</span>
-              <span className="inline-flex items-center gap-1 font-mono font-medium tabular-nums text-warning">
+              <span className="inline-flex items-center gap-1 font-medium tabular-nums text-warning">
                 <Flame className="h-3.5 w-3.5" />
                 {streak.currentStreak}
                 {habit.frequencyType === 'weekly_target' ? 'w' : 'd'} streak
               </span>
-              <span className="font-mono tabular-nums">
+              <span className="tabular-nums">
                 Best: {streak.longestStreak}
                 {habit.frequencyType === 'weekly_target' ? 'w' : 'd'}
               </span>
             </div>
 
             {habit.habitType === 'quantitative' ? (
-              <div className="mt-3 space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-medium tabular-nums text-foreground">
-                    {completedValue} / {habit.targetValue}{' '}
-                    {habit.unit ?? ''}
-                  </span>
-                  <span className="font-mono tabular-nums text-muted">
-                    {progressPct}%
-                  </span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-surface-muted">
-                  <div
-                    className="h-full rounded-full transition-all"
-                    style={{
-                      width: `${progressPct}%`,
-                      backgroundColor: habit.color,
-                    }}
-                  />
-                </div>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <span className="text-sm font-medium tabular-nums text-foreground">
+                  {completedValue} of {habit.targetValue} {habit.unit ?? ''}
+                </span>
                 {!habit.isArchived ? (
-                  <div className="flex items-center gap-2 pt-1">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       disabled={busy || completedValue <= 0}
@@ -154,10 +154,10 @@ export function HabitCard({
                           Math.max(0, completedValue - 1)
                         )
                       }
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface text-foreground hover:bg-surface-muted disabled:opacity-40"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground hover:bg-surface-muted disabled:opacity-40"
                       aria-label="Decrease value"
                     >
-                      <Minus className="h-3.5 w-3.5" />
+                      <Minus className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
@@ -165,10 +165,10 @@ export function HabitCard({
                       onClick={() =>
                         onUpdateQuantitative(item, completedValue + 1)
                       }
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface text-foreground hover:bg-surface-muted disabled:opacity-40"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground hover:bg-surface-muted disabled:opacity-40"
                       aria-label="Increase value"
                     >
-                      <Plus className="h-3.5 w-3.5" />
+                      <Plus className="h-4 w-4" />
                     </button>
                     {!isCompleted ? (
                       <button
@@ -177,9 +177,9 @@ export function HabitCard({
                         onClick={() =>
                           onUpdateQuantitative(item, habit.targetValue)
                         }
-                        className="ml-1 rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-foreground hover:bg-surface-muted disabled:opacity-40"
+                        className="h-10 rounded-full border border-border bg-surface px-4 text-[13px] font-medium text-foreground hover:bg-surface-muted disabled:opacity-40"
                       >
-                        Complete ({habit.targetValue})
+                        Mark done
                       </button>
                     ) : null}
                   </div>
@@ -189,11 +189,11 @@ export function HabitCard({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center">
           <button
             type="button"
             onClick={() => onEdit(habit)}
-            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
+            className="rounded-full p-2 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
             aria-label={`Edit ${habit.title}`}
           >
             <Pencil className="h-4 w-4" />
@@ -201,7 +201,7 @@ export function HabitCard({
           <button
             type="button"
             onClick={() => onToggleArchive(habit)}
-            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
+            className="rounded-full p-2 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
             aria-label={
               habit.isArchived
                 ? `Unarchive ${habit.title}`
@@ -217,7 +217,7 @@ export function HabitCard({
           <button
             type="button"
             onClick={() => onDelete(habit)}
-            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-danger-subtle hover:text-danger"
+            className="rounded-full p-2 text-muted transition-colors hover:bg-danger-subtle hover:text-danger"
             aria-label={`Delete ${habit.title}`}
           >
             <Trash2 className="h-4 w-4" />

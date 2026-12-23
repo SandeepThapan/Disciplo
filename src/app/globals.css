@@ -2,50 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep in sync with src/design-tokens/colors.ts. Every text/background pair
+   used in the app meets WCAG AA (4.5:1). */
 :root {
-  --color-background: 248 250 252;
-  --color-surface: 255 255 255;
-  --color-surface-elevated: 255 255 255;
-  --color-surface-muted: 241 245 249;
-  --color-border: 226 232 240;
-  --color-border-strong: 203 213 225;
-  --color-text-primary: 15 23 42;
-  --color-text-secondary: 71 85 105;
-  --color-text-muted: 100 116 139;
-  --color-accent: 79 70 229;
-  --color-accent-hover: 67 56 202;
+  color-scheme: light;
+  --color-background: 248 243 236;
+  --color-surface: 255 253 249;
+  --color-surface-elevated: 255 253 249;
+  --color-surface-muted: 240 231 219;
+  --color-border: 229 217 201;
+  --color-border-strong: 194 172 145;
+  --color-text-primary: 43 29 20;
+  --color-text-secondary: 92 72 56;
+  --color-text-muted: 115 93 75;
+  --color-accent: 123 74 43;
+  --color-accent-hover: 99 58 32;
   --color-accent-foreground: 255 255 255;
-  --color-accent-subtle: 238 242 255;
-  --color-success: 16 185 129;
-  --color-success-subtle: 236 253 245;
-  --color-warning: 245 158 11;
-  --color-warning-subtle: 255 251 235;
-  --color-danger: 239 68 68;
-  --color-danger-subtle: 254 242 242;
-  --color-ambient-secondary: 14 165 233;
+  --color-accent-subtle: 243 227 211;
+  --color-success: 63 107 53;
+  --color-success-subtle: 230 239 221;
+  --color-warning: 143 76 10;
+  --color-warning-subtle: 251 235 208;
+  --color-danger: 179 55 43;
+  --color-danger-subtle: 251 231 226;
 }
 
 .dark {
-  --color-background: 10 12 18;
-  --color-surface: 17 20 28;
-  --color-surface-elevated: 24 28 38;
-  --color-surface-muted: 30 35 48;
-  --color-border: 38 44 58;
-  --color-border-strong: 56 64 84;
-  --color-text-primary: 248 250 252;
-  --color-text-secondary: 165 177 196;
-  --color-text-muted: 118 130 150;
-  --color-accent: 99 102 241;
-  --color-accent-hover: 129 140 248;
-  --color-accent-foreground: 255 255 255;
-  --color-accent-subtle: 30 27 75;
-  --color-success: 16 185 129;
-  --color-success-subtle: 6 78 59;
-  --color-warning: 245 158 11;
-  --color-warning-subtle: 69 26 3;
-  --color-danger: 239 68 68;
-  --color-danger-subtle: 69 10 10;
-  --color-ambient-secondary: 56 189 248;
+  color-scheme: dark;
+  --color-background: 23 17 13;
+  --color-surface: 33 25 20;
+  --color-surface-elevated: 42 32 26;
+  --color-surface-muted: 53 41 31;
+  --color-border: 61 48 38;
+  --color-border-strong: 117 96 79;
+  --color-text-primary: 247 240 232;
+  --color-text-secondary: 205 189 173;
+  --color-text-muted: 179 159 141;
+  --color-accent: 221 167 119;
+  --color-accent-hover: 233 190 149;
+  --color-accent-foreground: 43 23 8;
+  --color-accent-subtle: 69 46 29;
+  --color-success: 156 203 134;
+  --color-success-subtle: 38 58 30;
+  --color-warning: 240 183 94;
+  --color-warning-subtle: 68 48 15;
+  --color-danger: 244 154 140;
+  --color-danger-subtle: 74 35 29;
 }
 
 @layer base {
@@ -55,58 +57,119 @@
   }
 
   html {
-    scroll-behavior: smooth;
     touch-action: manipulation;
     overscroll-behavior-y: contain;
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     @apply bg-background text-foreground antialiased selection:bg-accent/20 selection:text-foreground;
-    background-image:
-      radial-gradient(
-        ellipse 85% 50% at 50% -18%,
-        rgb(var(--color-accent) / 0.1),
-        transparent 70%
-      ),
-      radial-gradient(
-        ellipse 60% 40% at 90% 5%,
-        rgb(var(--color-ambient-secondary) / 0.06),
-        transparent 65%
-      );
-    background-repeat: no-repeat;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 2px;
   }
 }
 
+@layer components {
+  /* Filter tabs: scroll sideways on narrow screens instead of wrapping. */
+  .segmented {
+    @apply inline-flex max-w-full items-center overflow-x-auto rounded-xl bg-surface-muted p-1;
+    scrollbar-width: none;
+  }
+
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+
+  .segmented > button {
+    @apply shrink-0 whitespace-nowrap;
+    min-height: 2rem;
+  }
+}
+
+/* Compact stat tiles; overrides per-card padding on phones. */
+@media (max-width: 639px) {
+  .stat-grid > * {
+    min-width: 0;
+    padding: 0.875rem !important;
+  }
+}
+
+/* iOS zooms the page when a focused field is under 16px. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* End on `none`: a leftover transform would re-anchor fixed descendants. */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-@keyframes scaleIn {
+@keyframes slideInLeft {
   from {
-    opacity: 0;
-    transform: scale(0.97);
+    transform: translateX(-100%);
   }
   to {
+    transform: none;
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
     opacity: 1;
-    transform: scale(1);
   }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.animate-scale-in {
-  animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+.animate-drawer {
+  animation: slideInLeft 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.modal[open] {
+  animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.modal::backdrop {
+  background: rgb(30 18 10 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  .modal[open] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

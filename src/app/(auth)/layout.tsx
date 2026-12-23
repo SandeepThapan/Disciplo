@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { LogoMark } from '@/components/ui/Logo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export default function AuthLayout({
@@ -12,11 +13,12 @@ export default function AuthLayout({
       <header className="flex items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="text-base font-bold tracking-tight text-foreground"
+          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-foreground"
         >
+          <LogoMark />
           Disciplo
         </Link>
-        <ThemeToggle />
+        <ThemeToggle iconOnly />
       </header>
       <main className="flex flex-1 items-center justify-center px-4 pb-16 pt-4">
         <div className="w-full max-w-md">{children}</div>

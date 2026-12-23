@@ -207,7 +207,7 @@ export function SocialUsageWorkspace({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
             Digital Wellbeing
           </h1>
           <p className="mt-1 text-sm text-foreground-secondary">
@@ -227,12 +227,12 @@ export function SocialUsageWorkspace({
       </div>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="stat-grid grid grid-cols-3 gap-2.5 sm:gap-4">
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Logged Social Time
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
             {overview.totalUsedMinutes} min
           </p>
           <p className="mt-1 text-xs text-foreground-secondary">
@@ -241,10 +241,10 @@ export function SocialUsageWorkspace({
         </Card>
 
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Daily Budget
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
             {overview.totalBudgetMinutes} min
           </p>
           <p className="mt-1 text-xs text-foreground-secondary">
@@ -253,11 +253,11 @@ export function SocialUsageWorkspace({
         </Card>
 
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Budget Status
           </p>
           <p
-            className={`mt-2 font-mono text-2xl font-semibold tabular-nums ${
+            className={`mt-2 text-2xl font-semibold tabular-nums ${
               overview.remainingBudgetMinutes < 0
                 ? 'text-danger'
                 : 'text-success'
@@ -274,7 +274,7 @@ export function SocialUsageWorkspace({
       </div>
 
       {/* Date Navigation */}
-      <div className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface p-1">
+      <div className="inline-flex items-center gap-1 self-start rounded-xl border border-border bg-surface p-1">
         <button
           type="button"
           disabled={loadingDate}
@@ -355,7 +355,7 @@ export function SocialUsageWorkspace({
                       </div>
 
                       <div className="flex items-center gap-1">
-                        <span className="mr-2 font-mono text-xs font-semibold tabular-nums text-foreground">
+                        <span className="mr-2 text-xs font-semibold tabular-nums text-foreground">
                           {usedMinutes} / {limit.dailyLimitMinutes}m
                         </span>
                         <button
@@ -396,7 +396,7 @@ export function SocialUsageWorkspace({
                           onClick={() =>
                             handleAdjustLimitLog(limit, usedMinutes + delta)
                           }
-                          className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs font-medium text-foreground hover:bg-surface-muted disabled:opacity-50"
+                          className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-foreground hover:bg-surface-muted disabled:opacity-50"
                         >
                           +{delta}m
                         </button>
@@ -450,7 +450,7 @@ export function SocialUsageWorkspace({
                 value={quickMinutes}
                 onChange={(e) => setQuickMinutes(e.target.value)}
                 placeholder="Minutes"
-                className="h-10 rounded-lg border border-border bg-surface px-3 font-mono text-sm text-foreground"
+                className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-foreground"
                 required
               />
             </div>
@@ -480,7 +480,7 @@ export function SocialUsageWorkspace({
                     {log.appName}
                   </span>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs tabular-nums text-foreground-secondary">
+                    <span className="text-xs tabular-nums text-foreground-secondary">
                       {log.durationMinutes}m
                     </span>
                     <button
@@ -514,7 +514,7 @@ export function SocialUsageWorkspace({
                   key={day.date}
                   className="flex flex-1 flex-col items-center gap-1.5"
                 >
-                  <span className="font-mono text-[10px] tabular-nums text-muted">
+                  <span className="text-[11px] tabular-nums text-muted">
                     {day.minutes}m
                   </span>
                   <div className="flex h-24 w-full items-end rounded-md bg-surface-muted/60 p-0.5">
@@ -523,7 +523,7 @@ export function SocialUsageWorkspace({
                       style={{ height: `${heightPct}%` }}
                     />
                   </div>
-                  <span className="font-mono text-[10px] tabular-nums text-muted">
+                  <span className="text-[11px] tabular-nums text-muted">
                     {day.date.slice(5)}
                   </span>
                 </div>

@@ -204,7 +204,7 @@ export function TasksWorkspace({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
             Daily Tasks
           </h1>
           <p className="mt-1 text-sm text-foreground-secondary">
@@ -234,13 +234,13 @@ export function TasksWorkspace({
             value={quickTitle}
             onChange={(e) => setQuickTitle(e.target.value)}
             placeholder="Quick add a task for today..."
-            className="h-10 flex-1 rounded-lg border border-border bg-surface px-3 text-sm text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="h-11 rounded-xl sm:flex-1 border border-border bg-surface px-3 text-sm text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
           <select
             value={quickPriority}
             onChange={(e) => setQuickPriority(e.target.value as TaskPriority)}
             aria-label="Priority"
-            className="h-10 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="h-11 rounded-xl border border-border bg-surface px-3 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {TASK_PRIORITIES.map((p) => (
               <option key={p.value} value={p.value}>
@@ -277,7 +277,7 @@ export function TasksWorkspace({
       ) : null}
 
       {/* Filter Tabs */}
-      <div className="inline-flex flex-wrap items-center rounded-lg border border-border bg-surface-muted p-0.5">
+      <div className="segmented">
         {(
           [
             { key: 'today', label: `Today (${todayAndOverdueTasks.length})` },
@@ -324,9 +324,9 @@ export function TasksWorkspace({
             return (
               <div
                 key={task.id}
-                className={`flex items-start justify-between gap-4 rounded-xl border bg-surface p-4 ${
+                className={`flex items-start justify-between gap-2 rounded-2xl border bg-surface p-3.5 sm:gap-4 sm:p-4 ${
                   completed
-                    ? 'border-border opacity-75'
+                    ? 'border-border bg-surface/50'
                     : overdue
                       ? 'border-danger/40'
                       : 'border-border'
@@ -338,9 +338,9 @@ export function TasksWorkspace({
                     disabled={busyTaskId === task.id}
                     onClick={() => handleToggleComplete(task)}
                     aria-label={`Mark ${task.title} ${completed ? 'pending' : 'completed'}`}
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                    className={`relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors before:absolute before:-inset-2.5 before:content-[''] ${
                       completed
-                        ? 'border-success bg-success text-white'
+                        ? 'border-success bg-success text-surface'
                         : 'border-border-strong bg-surface hover:border-accent'
                     }`}
                   >
@@ -352,9 +352,9 @@ export function TasksWorkspace({
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`text-sm font-medium ${
+                        className={`text-[15px] font-medium ${
                           completed
-                            ? 'text-foreground-secondary line-through'
+                            ? 'text-muted line-through'
                             : 'text-foreground'
                         }`}
                       >
@@ -362,13 +362,13 @@ export function TasksWorkspace({
                       </span>
 
                       <span
-                        className={`rounded-md border px-2 py-0.5 text-[11px] font-medium capitalize ${PRIORITY_STYLES[task.priority]}`}
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${PRIORITY_STYLES[task.priority]}`}
                       >
                         {task.priority}
                       </span>
 
                       {routineName ? (
-                        <span className="rounded-md border border-border bg-surface-muted px-2 py-0.5 text-[11px] text-foreground-secondary">
+                        <span className="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs text-foreground-secondary">
                           {routineName}
                         </span>
                       ) : null}
@@ -383,7 +383,7 @@ export function TasksWorkspace({
                     <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
                       {task.dueDate ? (
                         <span
-                          className={`inline-flex items-center gap-1 font-mono tabular-nums ${
+                          className={`inline-flex items-center gap-1 tabular-nums ${
                             overdue ? 'font-medium text-danger' : ''
                           }`}
                         >
@@ -391,10 +391,6 @@ export function TasksWorkspace({
                           {task.dueDate === todayStr ? 'Today' : task.dueDate}
                         </span>
                       ) : null}
-                      <span className="font-mono tabular-nums">
-                        {task.estimatedPomodoros} focus block
-                        {task.estimatedPomodoros > 1 ? 's' : ''}
-                      </span>
                     </div>
                   </div>
                 </div>
@@ -406,7 +402,7 @@ export function TasksWorkspace({
                       setEditingTask(task);
                       setModalOpen(true);
                     }}
-                    className="rounded-lg p-1.5 text-muted hover:bg-surface-muted hover:text-foreground"
+                    className="rounded-full p-2 text-muted hover:bg-surface-muted hover:text-foreground"
                     aria-label={`Edit ${task.title}`}
                   >
                     <Pencil className="h-4 w-4" />
@@ -414,7 +410,7 @@ export function TasksWorkspace({
                   <button
                     type="button"
                     onClick={() => handleDelete(task)}
-                    className="rounded-lg p-1.5 text-muted hover:bg-danger-subtle hover:text-danger"
+                    className="rounded-full p-2 text-muted hover:bg-danger-subtle hover:text-danger"
                     aria-label={`Delete ${task.title}`}
                   >
                     <Trash2 className="h-4 w-4" />

@@ -143,7 +143,7 @@ export function AdminWorkspace({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
           Admin Console
         </h1>
         <p className="mt-1 text-sm text-foreground-secondary">
@@ -152,12 +152,12 @@ export function AdminWorkspace({
       </div>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="stat-grid grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Total Users
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
             {stats.totalUsers}
           </p>
           <p className="mt-1 text-xs text-foreground-secondary">
@@ -166,10 +166,10 @@ export function AdminWorkspace({
         </Card>
 
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Total Habits
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
             {stats.totalHabits}
           </p>
           <p className="mt-1 text-xs text-foreground-secondary">
@@ -178,10 +178,10 @@ export function AdminWorkspace({
         </Card>
 
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Total Tasks
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
             {stats.totalTasks}
           </p>
           <p className="mt-1 text-xs text-foreground-secondary">
@@ -190,10 +190,10 @@ export function AdminWorkspace({
         </Card>
 
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Focus Logged
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-accent">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-accent">
             {stats.totalFocusHours}h
           </p>
           <p className="mt-1 text-xs text-foreground-secondary">
@@ -279,7 +279,7 @@ export function AdminWorkspace({
                     <td className="py-3 pr-4 text-xs text-foreground-secondary">
                       {row.timezone}
                     </td>
-                    <td className="py-3 pr-4 font-mono text-xs text-muted">
+                    <td className="py-3 pr-4 text-xs text-muted">
                       {row.lastSignInAt
                         ? row.lastSignInAt.slice(0, 10)
                         : 'Never'}
@@ -344,7 +344,7 @@ export function AdminWorkspace({
                 className="flex items-center justify-between gap-4 py-2.5 text-xs"
               >
                 <div className="space-y-0.5">
-                  <span className="font-mono font-semibold text-foreground">
+                  <span className="font-semibold text-foreground">
                     {log.action}
                   </span>
                   <p className="text-foreground-secondary">
@@ -352,7 +352,7 @@ export function AdminWorkspace({
                     {log.targetEmail ? ` → ${log.targetEmail}` : ''}
                   </p>
                 </div>
-                <span className="font-mono text-muted">
+                <span className="text-muted">
                   {log.createdAt.slice(0, 19).replace('T', ' ')}
                 </span>
               </div>

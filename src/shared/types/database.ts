@@ -16,6 +16,15 @@ export type HabitFrequencyType = 'daily' | 'specific_days' | 'weekly_target';
 
 export type RoutineTimeOfDay = 'morning' | 'afternoon' | 'evening' | 'anytime';
 
+export type ActivityCategory =
+  | 'work'
+  | 'study'
+  | 'health'
+  | 'home'
+  | 'social'
+  | 'rest'
+  | 'other';
+
 export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent';
 
 export type TaskStatus = 'pending' | 'in_progress' | 'completed' | 'canceled';
@@ -372,6 +381,75 @@ export interface Database {
           estimated_pomodoros?: number;
           completed_at?: string | null;
           sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      daily_activities: {
+        Row: {
+          id: string;
+          user_id: string;
+          title: string;
+          category: ActivityCategory;
+          activity_date: string;
+          start_time: string | null;
+          duration_minutes: number | null;
+          details: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          title: string;
+          category?: ActivityCategory;
+          activity_date: string;
+          start_time?: string | null;
+          duration_minutes?: number | null;
+          details?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          title?: string;
+          category?: ActivityCategory;
+          activity_date?: string;
+          start_time?: string | null;
+          duration_minutes?: number | null;
+          details?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      notes: {
+        Row: {
+          id: string;
+          user_id: string;
+          title: string;
+          body: string;
+          is_pinned: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          title?: string;
+          body?: string;
+          is_pinned?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          title?: string;
+          body?: string;
+          is_pinned?: boolean;
           created_at?: string;
           updated_at?: string;
         };

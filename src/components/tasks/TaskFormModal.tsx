@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
 import {
   TASK_PRIORITIES,
   type CreateTaskInput,
@@ -12,6 +11,7 @@ import {
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
 
 interface TaskFormModalProps {
   open: boolean;
@@ -104,141 +104,114 @@ export function TaskFormModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-      <div
-        role="dialog"
-        aria-modal="true"
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-surface p-6 shadow-2xl animate-scale-in"
-      >
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">
-            {editingTask ? 'Edit Task' : 'New Task'}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-1.5 text-foreground-secondary hover:bg-surface-muted hover:text-foreground"
-            aria-label="Close modal"
+    <Modal
+      title={editingTask ? 'Edit Task' : 'New Task'}
+      onClose={onClose}
+      size="md"
+    >
+      {errorMessage ? (
+        <Alert tone="error" className="mb-4">
+          {errorMessage}
+        </Alert>
+      ) : null}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Input
+          label="Task Title"
+          name="title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Pay the electricity bill"
+          error={fieldErrors.title?.[0]}
+          required
+        />
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor="task-description"
+            className="block text-sm font-medium text-foreground"
           >
-            <X className="h-4 w-4" />
-          </button>
+            Notes (optional)
+          </label>
+          <textarea
+            id="task-description"
+            rows={3}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Anything worth remembering"
+            className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          />
         </div>
 
-        {errorMessage ? (
-          <Alert tone="error" className="mb-4">
-            {errorMessage}
-          </Alert>
-        ) : null}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
           <Input
-            label="Task Title"
-            name="title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Ship Phase 3 deployment checklist"
-            error={fieldErrors.title?.[0]}
-            required
+            label="Due Date"
+            name="dueDate"
+            type="date"
+            value={dueDate}
+            onChange={(e) => setDueDate(e.target.value)}
+            error={fieldErrors.dueDate?.[0]}
           />
+        </div>
 
+        <div className="space-y-1.5">
+          <span className="block text-sm font-medium text-foreground">
+            Priority
+          </span>
+          <div className="grid grid-cols-4 gap-2">
+            {TASK_PRIORITIES.map((opt) => {
+              const active = priority === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setPriority(opt.value)}
+                  className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
+                    active
+                      ? 'border-accent bg-accent-subtle text-accent'
+                      : 'border-border bg-surface text-foreground-secondary hover:text-foreground'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {routines.length > 0 ? (
           <div className="space-y-1.5">
             <label
-              htmlFor="task-description"
+              htmlFor="task-routine"
               className="block text-sm font-medium text-foreground"
             >
-              Notes (optional)
+              Assign to Routine (optional)
             </label>
-            <textarea
-              id="task-description"
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Acceptance criteria, links, or context..."
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            />
+            <select
+              id="task-routine"
+              value={routineId}
+              onChange={(e) => setRoutineId(e.target.value)}
+              className="flex h-11 w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <option value="">Standalone task</option>
+              {routines.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.title}
+                </option>
+              ))}
+            </select>
           </div>
+        ) : null}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input
-              label="Due Date"
-              name="dueDate"
-              type="date"
-              value={dueDate}
-              onChange={(e) => setDueDate(e.target.value)}
-              error={fieldErrors.dueDate?.[0]}
-            />
-
-            <Input
-              label="Estimated Focus Blocks"
-              name="estimatedPomodoros"
-              type="number"
-              min={1}
-              max={20}
-              value={estimatedPomodoros}
-              onChange={(e) => setEstimatedPomodoros(e.target.value)}
-              error={fieldErrors.estimatedPomodoros?.[0]}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <span className="block text-sm font-medium text-foreground">
-              Priority
-            </span>
-            <div className="grid grid-cols-4 gap-2">
-              {TASK_PRIORITIES.map((opt) => {
-                const active = priority === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => setPriority(opt.value)}
-                    className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
-                      active
-                        ? 'border-accent bg-accent-subtle text-accent'
-                        : 'border-border bg-surface text-foreground-secondary hover:text-foreground'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {routines.length > 0 ? (
-            <div className="space-y-1.5">
-              <label
-                htmlFor="task-routine"
-                className="block text-sm font-medium text-foreground"
-              >
-                Assign to Routine (optional)
-              </label>
-              <select
-                id="task-routine"
-                value={routineId}
-                onChange={(e) => setRoutineId(e.target.value)}
-                className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <option value="">Standalone task</option>
-                {routines.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : null}
-
-          <div className="flex justify-end gap-2 border-t border-border pt-4">
-            <Button type="button" variant="secondary" onClick={onClose}>
-              Cancel
-            </Button>
-            <Button type="submit" loading={submitting}>
-              {editingTask ? 'Save Task' : 'Create Task'}
-            </Button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <div className="flex justify-end gap-2 border-t border-border pt-4">
+          <Button type="button" variant="secondary" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button type="submit" loading={submitting}>
+            {editingTask ? 'Save Task' : 'Create Task'}
+          </Button>
+        </div>
+      </form>
+    </Modal>
   );
 }

@@ -70,13 +70,13 @@ export default function RegisterPage() {
   }
 
   return (
-    <Card>
+    <Card className="p-5 sm:p-8">
       <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           Create your account
         </h1>
         <p className="mt-1 text-sm text-foreground-secondary">
-          Start tracking habits, routines, and deep focus with Disciplo.
+          Keep your day, notes, expenses and private chats in one place.
         </p>
       </div>
 

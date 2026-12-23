@@ -244,7 +244,7 @@ export function HabitsWorkspace({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
             Habits
           </h1>
           <p className="mt-1 text-sm text-foreground-secondary">
@@ -265,30 +265,30 @@ export function HabitsWorkspace({
       </div>
 
       {/* Summary Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="stat-grid grid grid-cols-3 gap-2.5 sm:gap-4">
         <Card className="p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
-            Completed ({selectedDate === todayStr ? 'Today' : selectedDate})
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
+            Done
           </p>
-          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-1.5 text-2xl font-semibold tabular-nums text-foreground">
             {completedDueCount} / {dueItems.length}
           </p>
         </Card>
 
         <Card className="p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
-            Completion Rate
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
+            Completion
           </p>
-          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-1.5 text-2xl font-semibold tabular-nums text-foreground">
             {completionPct}%
           </p>
         </Card>
 
         <Card className="p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
-            Top Active Streak
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
+            Best streak
           </p>
-          <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-2xl font-semibold tabular-nums text-warning">
+          <p className="mt-1.5 inline-flex items-center gap-1.5 text-2xl font-semibold tabular-nums text-warning">
             <Flame className="h-5 w-5" />
             {topStreak}
           </p>
@@ -297,7 +297,7 @@ export function HabitsWorkspace({
 
       {/* Date Navigation & Filter Tabs */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface p-1">
+        <div className="inline-flex items-center gap-1 self-start rounded-xl border border-border bg-surface p-1">
           <button
             type="button"
             disabled={loadingDate}
@@ -326,7 +326,7 @@ export function HabitsWorkspace({
           </button>
         </div>
 
-        <div className="inline-flex items-center rounded-lg border border-border bg-surface-muted p-0.5">
+        <div className="segmented">
           {(
             [
               { key: 'due', label: `Scheduled (${dueItems.length})` },

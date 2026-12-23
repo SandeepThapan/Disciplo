@@ -1,6 +1,6 @@
 # Disciplo
 
-Personal habit tracking, daily routine management, focus timer, and productivity discipline **Progressive Web App (PWA)** built with **Next.js** and powered by **Supabase (PostgreSQL + Auth + RLS)**.
+Daily activity log, notes, expenses and private chat in one **Progressive Web App (PWA)** built with **Next.js** and powered by **Supabase (PostgreSQL + Auth + RLS)**.
 
 ## Project Structure
 
@@ -10,7 +10,7 @@ Personal habit tracking, daily routine management, focus timer, and productivity
 - `src/shared` — Domain models, Zod validation schemas, typed errors, and Supabase repositories
 - `src/design-tokens` — Light/Dark color palettes, spacing, radii, and typography tokens
 - `tests` — Unit tests for domain logic and validation
-- `supabase/migrations` — Sequential PostgreSQL migrations (`0001`–`0009`) with triggers, RPCs, and Row Level Security
+- `supabase/migrations` — Sequential PostgreSQL migrations (`0001`–`0012`) with triggers, RPCs, and Row Level Security
 
 ## Database Migrations (Run in Order)
 
@@ -25,6 +25,19 @@ Apply these files in order via your Supabase **SQL Editor** (or `supabase db pus
 7. `supabase/migrations/0007_social_usage_tracking.sql`
 8. `supabase/migrations/0008_admin_roles_and_audit.sql`
 9. `supabase/migrations/0009_expense_splitting.sql`
+10. `supabase/migrations/0010_expense_friend_requests.sql`
+11. `supabase/migrations/0011_private_chat.sql`
+12. `supabase/migrations/0012_activities_and_notes.sql`
+
+## Password Reset Setup (Supabase Dashboard)
+
+1. **Authentication → URL Configuration**: set **Site URL** to your live URL and add
+   `http://localhost:3000/**` and `https://<your-domain>/**` to **Redirect URLs**.
+2. **Authentication → SMTP Settings**: add your own SMTP provider. Supabase's built-in
+   mailer is for testing only and is heavily rate limited.
+3. Optional, so links also work on a different device: in
+   **Email Templates → Reset Password**, set the link to
+   `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery`
 
 ## Local Development
 

@@ -218,7 +218,7 @@ export function RoutinesWorkspace({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
             Daily Routines
           </h1>
           <p className="mt-1 text-sm text-foreground-secondary">
@@ -238,28 +238,28 @@ export function RoutinesWorkspace({
       </div>
 
       {/* Metrics */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="stat-grid grid grid-cols-3 gap-2.5 sm:gap-4">
         <Card className="p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Scheduled Routines
           </p>
-          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-1.5 text-2xl font-semibold tabular-nums text-foreground">
             {scheduledRoutines.length}
           </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Steps Completed
           </p>
-          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-1.5 text-2xl font-semibold tabular-nums text-foreground">
             {completedStepsToday} / {totalStepsToday}
           </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Planned Protocol Time
           </p>
-          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-1.5 text-2xl font-semibold tabular-nums text-foreground">
             {totalMinutesToday} min
           </p>
         </Card>
@@ -268,7 +268,7 @@ export function RoutinesWorkspace({
       {/* Controls */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface p-1">
+          <div className="inline-flex items-center gap-1 self-start rounded-xl border border-border bg-surface p-1">
             <button
               type="button"
               disabled={loadingDate}
@@ -297,7 +297,7 @@ export function RoutinesWorkspace({
             </button>
           </div>
 
-          <div className="inline-flex items-center rounded-lg border border-border bg-surface-muted p-0.5">
+          <div className="segmented">
             {(
               [
                 { key: 'scheduled', label: `Scheduled (${scheduledRoutines.length})` },
@@ -400,7 +400,7 @@ export function RoutinesWorkspace({
                           {timeLabel}
                         </span>
                       ) : null}
-                      <span className="font-mono text-xs text-muted">
+                      <span className="text-xs text-muted">
                         {totalMinutes} min
                       </span>
                     </div>
@@ -453,10 +453,10 @@ export function RoutinesWorkspace({
                 {/* Progress Bar */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-xs">
-                    <span className="font-mono tabular-nums text-foreground-secondary">
+                    <span className="tabular-nums text-foreground-secondary">
                       {completedCount} / {steps.length} steps
                     </span>
-                    <span className="font-mono tabular-nums text-muted">
+                    <span className="tabular-nums text-muted">
                       {pct}%
                     </span>
                   </div>
@@ -513,14 +513,14 @@ export function RoutinesWorkspace({
                         {step.habitId ? (
                           <span
                             title="Linked to a habit"
-                            className="inline-flex items-center gap-1 rounded bg-accent-subtle px-1.5 py-0.5 text-[10px] font-medium text-accent"
+                            className="inline-flex items-center gap-1 rounded bg-accent-subtle px-1.5 py-0.5 text-[11px] font-medium text-accent"
                           >
                             <Link2 className="h-2.5 w-2.5" />
                             Habit
                           </span>
                         ) : null}
                       </div>
-                      <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
+                      <span className="shrink-0 text-xs tabular-nums text-muted">
                         {step.estimatedMinutes}m
                       </span>
                     </button>

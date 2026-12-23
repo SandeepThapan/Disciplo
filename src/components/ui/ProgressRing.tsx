@@ -44,7 +44,7 @@ export function ProgressRing({
           className="text-accent transition-all duration-500 ease-out"
         />
       </svg>
-      <span className="absolute font-mono text-xs font-semibold tabular-nums text-foreground">
+      <span className="absolute text-xs font-semibold tabular-nums text-foreground">
         {label ?? `${clamped}%`}
       </span>
     </div>

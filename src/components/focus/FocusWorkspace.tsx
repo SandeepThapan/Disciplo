@@ -243,7 +243,7 @@ export function FocusWorkspace({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
             Focus Timer
           </h1>
           <p className="mt-1 text-sm text-foreground-secondary">
@@ -252,11 +252,11 @@ export function FocusWorkspace({
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface px-4 py-2.5 text-right">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
+        <div className="rounded-xl border border-border bg-surface px-4 py-2.5 sm:text-right">
+          <p className="text-xs font-medium text-foreground-secondary">
             Today&apos;s Focus Goal
           </p>
-          <p className="font-mono text-sm font-semibold tabular-nums text-foreground">
+          <p className="text-sm font-semibold tabular-nums text-foreground">
             {focusedMinutesToday} / {dailyGoalMinutes} min ({goalPct}%)
           </p>
         </div>
@@ -276,7 +276,7 @@ export function FocusWorkspace({
         {/* Timer Card */}
         <Card className="lg:col-span-7 flex flex-col items-center justify-between space-y-6 py-8">
           {/* Mode Selector */}
-          <div className="inline-flex flex-wrap justify-center gap-1.5 rounded-xl border border-border bg-surface-muted p-1">
+          <div className="segmented">
             {FOCUS_MODES.map((opt) => {
               const active = mode === opt.value;
               return (
@@ -326,10 +326,10 @@ export function FocusWorkspace({
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-mono text-4xl font-bold tracking-tight tabular-nums text-foreground">
+              <span className="text-5xl font-bold tracking-tighter tabular-nums text-foreground">
                 {formatCountdown(remainingSec)}
               </span>
-              <span className="mt-1 text-xs font-medium uppercase tracking-wider text-muted">
+              <span className="mt-1 text-xs font-medium text-foreground-secondary sm:text-[13px]">
                 {activeSession ? 'Session Running' : `${durationMinutes} min`}
               </span>
             </div>
@@ -343,7 +343,7 @@ export function FocusWorkspace({
                   key={mins}
                   type="button"
                   onClick={() => setDurationMinutes(mins)}
-                  className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                     durationMinutes === mins
                       ? 'border-accent bg-accent-subtle text-accent'
                       : 'border-border bg-surface text-foreground-secondary hover:text-foreground'
@@ -410,7 +410,7 @@ export function FocusWorkspace({
                   disabled={Boolean(activeSession)}
                   value={selectedTaskId}
                   onChange={(e) => setSelectedTaskId(e.target.value)}
-                  className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground disabled:opacity-60"
+                  className="flex h-11 w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground disabled:opacity-60"
                 >
                   <option value="">No task linked</option>
                   {openTasks.map((t) => (
@@ -433,7 +433,7 @@ export function FocusWorkspace({
                   disabled={Boolean(activeSession)}
                   value={selectedHabitId}
                   onChange={(e) => setSelectedHabitId(e.target.value)}
-                  className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground disabled:opacity-60"
+                  className="flex h-11 w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground disabled:opacity-60"
                 >
                   <option value="">No habit linked</option>
                   {activeHabits.map((h) => (
@@ -457,7 +457,7 @@ export function FocusWorkspace({
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="What is the single deliverable for this block?"
-                  className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
             </div>
@@ -502,7 +502,7 @@ export function FocusWorkspace({
                           <span className="text-sm font-medium capitalize text-foreground">
                             {session.mode.replace('_', ' ')}
                           </span>
-                          <span className="font-mono text-xs tabular-nums text-foreground-secondary">
+                          <span className="text-xs tabular-nums text-foreground-secondary">
                             {minutes}m
                           </span>
                         </div>

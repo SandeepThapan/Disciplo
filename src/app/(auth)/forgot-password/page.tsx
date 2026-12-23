@@ -24,7 +24,7 @@ export default function ForgotPasswordPage() {
     try {
       const supabase = createBrowserSupabaseClient();
       const authRepo = createAuthRepository(supabase);
-      const redirectTo = `${window.location.origin}/auth/callback?next=/settings`;
+      const redirectTo = `${window.location.origin}/auth/callback?next=/reset-password`;
       const result = await authRepo.resetPassword({ email }, redirectTo);
 
       if (!result.ok) {
@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
       }
 
       setSuccessMessage(
-        'If an account exists for that email, a reset link has been sent.'
+        'If an account exists for that email, a reset link is on its way. Open it in this same browser, and check your spam folder if it does not arrive.'
       );
     } catch (err) {
       setErrorMessage(
@@ -45,13 +45,14 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <Card>
+    <Card className="p-5 sm:p-8">
       <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Reset password
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          Forgot your password?
         </h1>
         <p className="mt-1 text-sm text-foreground-secondary">
-          Enter your email and we&apos;ll send you a recovery link.
+          Enter your email and we&apos;ll send you a link to choose a new
+          password.
         </p>
       </div>
 
@@ -79,7 +80,7 @@ export default function ForgotPasswordPage() {
           required
         />
         <Button type="submit" loading={loading} className="w-full">
-          Send Reset Link
+          {successMessage ? 'Send again' : 'Send reset link'}
         </Button>
       </form>
 

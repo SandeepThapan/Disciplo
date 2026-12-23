@@ -6,6 +6,8 @@ import { getSupabaseEnv } from './env';
 const AUTH_ROUTES = ['/login', '/register', '/forgot-password'];
 const PROTECTED_PREFIXES = [
   '/dashboard',
+  '/activity',
+  '/notes',
   '/habits',
   '/routines',
   '/tasks',
@@ -36,7 +38,19 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse;
   }
 
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+
+  // Supabase falls back to the site root when a redirect URL is not on its
+  // allow list. Hand those auth links to the callback instead of losing them.
+  if (
+    pathname === '/' &&
+    (searchParams.has('code') || searchParams.has('error_code'))
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/auth/callback';
+    return NextResponse.redirect(url);
+  }
+
   const isAuthRoute = AUTH_ROUTES.some((route) => pathname.startsWith(route));
   const isProtectedRoute = PROTECTED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix)

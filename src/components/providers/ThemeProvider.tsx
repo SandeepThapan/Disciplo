@@ -50,7 +50,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       if (themeMeta) {
         themeMeta.setAttribute(
           'content',
-          resolved === 'dark' ? '#0A0C12' : '#F8FAFC'
+          resolved === 'dark' ? '#17110D' : '#F8F3EC'
         );
       }
     };

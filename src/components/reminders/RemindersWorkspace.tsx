@@ -128,7 +128,7 @@ export function RemindersWorkspace({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
             Custom Reminders
           </h1>
           <p className="mt-1 text-sm text-foreground-secondary">
@@ -214,7 +214,7 @@ export function RemindersWorkspace({
             >
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 font-mono text-sm font-semibold tabular-nums text-foreground">
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold tabular-nums text-foreground">
                     <Clock className="h-3.5 w-3.5 text-accent" />
                     {formatReminderTime(reminder.reminderTime)}
                   </span>

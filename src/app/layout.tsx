@@ -17,9 +17,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Disciplo — Personal Discipline & Productivity',
+  title: 'Disciplo — Daily activity, notes and expenses',
   description:
-    'Build unbreakable habits, structured daily routines, and deep focus.',
+    'Track your daily activity, notes and expenses, and chat privately.',
   applicationName: 'Disciplo',
   appleWebApp: {
     capable: true,
@@ -47,13 +47,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
-    { media: '(prefers-color-scheme: dark)', color: '#0A0C12' },
+    { media: '(prefers-color-scheme: light)', color: '#F8F3EC' },
+    { media: '(prefers-color-scheme: dark)', color: '#17110D' },
   ],
 };
+
+// Applied before first paint so dark-mode users never see a light flash.
+const themeScript = `try{var t=localStorage.getItem('disciplo_theme_preference');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -67,6 +69,7 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-sans">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <ThemeProvider>
           <PwaProvider>{children}</PwaProvider>
         </ThemeProvider>

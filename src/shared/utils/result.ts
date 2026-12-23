@@ -45,6 +45,18 @@ export function mapSupabaseError(error: {
   if (error.code === 'PGRST116') {
     return new AppError('NOT_FOUND', 'Requested record was not found.');
   }
+  if (error.code === 'PGRST205' || error.code === '42P01') {
+    return new AppError(
+      'DATABASE_ERROR',
+      'This feature needs a database update. Run the newest file in supabase/migrations.'
+    );
+  }
+  if (error.status === 429) {
+    return new AppError(
+      'AUTH_ERROR',
+      'Too many attempts. Please wait a few minutes and try again.'
+    );
+  }
   if (error.status === 400 || error.status === 401 || error.status === 422) {
     return new AppError('AUTH_ERROR', error.message);
   }

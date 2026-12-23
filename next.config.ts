@@ -2,6 +2,12 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
+  // Retired features. Their code and data are kept; delete a line to restore one.
+  async redirects() {
+    return ['/focus', '/reminders', '/digital-wellbeing', '/reports'].map(
+      (source) => ({ source, destination: '/dashboard', permanent: false })
+    );
+  },
   async headers() {
     return [
       {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Mail, Sparkles } from 'lucide-react';
@@ -21,6 +21,15 @@ export default function LoginPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [loading, setLoading] = useState(false);
   const [ssoLoading, setSsoLoading] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error') === 'auth_callback_failed') {
+      setErrorMessage(
+        'That sign-in link is invalid or has expired. Please try again.'
+      );
+    }
+  }, []);
 
   function getSafeNextPath() {
     const params = new URLSearchParams(window.location.search);
@@ -106,13 +115,13 @@ export default function LoginPage() {
   }
 
   return (
-    <Card>
+    <Card className="p-5 sm:p-8">
       <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           Welcome back
         </h1>
         <p className="mt-1 text-sm text-foreground-secondary">
-          Sign in to continue your daily discipline streak.
+          Sign in to your activity, notes, expenses and chats.
         </p>
       </div>
 
@@ -146,7 +155,7 @@ export default function LoginPage() {
 
       <div className="my-5 flex items-center gap-3">
         <span className="h-px flex-1 bg-border" />
-        <span className="text-[11px] font-medium uppercase tracking-wider text-muted">
+        <span className="text-xs font-medium text-foreground-secondary">
           or with email
         </span>
         <span className="h-px flex-1 bg-border" />

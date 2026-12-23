@@ -3,9 +3,11 @@ import type { Database } from '../types/database';
 import { AppError, err, mapSupabaseError, ok, type Result } from '../utils/result';
 import {
   forgotPasswordSchema,
+  newPasswordSchema,
   signInSchema,
   signUpSchema,
   type ForgotPasswordInput,
+  type NewPasswordInput,
   type SignInInput,
   type SignUpInput,
 } from '../validation/auth';
@@ -96,6 +98,25 @@ export function createAuthRepository(supabase: SupabaseClient<Database>) {
         return err(mapSupabaseError(error));
       }
 
+      return ok(undefined);
+    },
+
+    /** Needs a session: a normal sign-in or one opened by a reset link. */
+    async updatePassword(input: NewPasswordInput): Promise<Result<void>> {
+      const parsed = newPasswordSchema.safeParse(input);
+      if (!parsed.success) {
+        return err(zodToValidationError(parsed.error));
+      }
+
+      const { error } = await supabase.auth.updateUser({
+        password: parsed.data.password,
+      });
+      if (error) {
+        return err(mapSupabaseError(error));
+      }
+
+      // Whoever knew the old password should not stay signed in elsewhere.
+      await supabase.auth.signOut({ scope: 'others' });
       return ok(undefined);
     },
 

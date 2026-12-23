@@ -109,7 +109,7 @@ export function ReportsWorkspace({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
             Analytics &amp; Reports
           </h1>
           <p className="mt-1 text-sm text-foreground-secondary">
@@ -154,7 +154,7 @@ export function ReportsWorkspace({
 
       {/* Period Selector & Date Anchor */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex items-center rounded-lg border border-border bg-surface-muted p-0.5">
+        <div className="segmented">
           {(
             [
               { key: 'daily', label: 'Daily' },
@@ -178,7 +178,7 @@ export function ReportsWorkspace({
           ))}
         </div>
 
-        <div className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface p-1">
+        <div className="inline-flex items-center gap-1 self-start rounded-xl border border-border bg-surface p-1">
           <button
             type="button"
             disabled={loading}
@@ -195,7 +195,7 @@ export function ReportsWorkspace({
               setAnchorDate(todayStr);
               void fetchReport(period, todayStr);
             }}
-            className="px-3 py-1 font-mono text-xs font-medium text-foreground"
+            className="px-3 py-1 text-xs font-medium text-foreground"
           >
             {report ? `${report.startDate} → ${report.endDate}` : anchorDate}
           </button>
@@ -216,12 +216,12 @@ export function ReportsWorkspace({
       {report ? (
         <>
           {/* KPI Strip */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="stat-grid grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted">
+              <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
                 Discipline Score
               </p>
-              <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-accent">
+              <p className="mt-2 text-3xl font-bold tabular-nums text-accent">
                 {report.summary.averageDisciplineScore}
                 <span className="text-base font-normal text-muted"> / 100</span>
               </p>
@@ -231,38 +231,38 @@ export function ReportsWorkspace({
             </Card>
 
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted">
+              <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
                 Habit Completion
               </p>
-              <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-foreground">
+              <p className="mt-2 text-3xl font-bold tabular-nums text-foreground">
                 {report.summary.habitCompletionRate}%
               </p>
-              <p className="mt-1 font-mono text-xs tabular-nums text-foreground-secondary">
+              <p className="mt-1 text-xs tabular-nums text-foreground-secondary">
                 {report.summary.totalHabitsCompleted} /{' '}
                 {report.summary.totalHabitsScheduled} check-ins
               </p>
             </Card>
 
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted">
+              <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
                 Routine Steps
               </p>
-              <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-foreground">
+              <p className="mt-2 text-3xl font-bold tabular-nums text-foreground">
                 {report.summary.totalRoutineStepsCompleted}
               </p>
-              <p className="mt-1 font-mono text-xs tabular-nums text-foreground-secondary">
+              <p className="mt-1 text-xs tabular-nums text-foreground-secondary">
                 of {report.summary.totalRoutineStepsScheduled} scheduled steps
               </p>
             </Card>
 
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted">
+              <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
                 Focus &amp; Tasks
               </p>
-              <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-foreground">
+              <p className="mt-2 text-3xl font-bold tabular-nums text-foreground">
                 {report.summary.totalFocusMinutes}m
               </p>
-              <p className="mt-1 font-mono text-xs tabular-nums text-foreground-secondary">
+              <p className="mt-1 text-xs tabular-nums text-foreground-secondary">
                 {report.summary.totalTasksCompleted} tasks completed
               </p>
             </Card>
@@ -280,7 +280,7 @@ export function ReportsWorkspace({
               </p>
             ) : (
               <div className="space-y-3">
-                <div className="flex h-44 items-end gap-1.5 overflow-x-auto pb-2">
+                <div className="flex h-48 items-end gap-1.5 overflow-x-auto pb-2">
                   {report.dailySeries.map((day) => {
                     const heightPct = Math.max(4, day.disciplineScore);
                     return (
@@ -289,7 +289,7 @@ export function ReportsWorkspace({
                         title={`${day.date}: Score ${day.disciplineScore}/100 · ${day.focusMinutes}m focus`}
                         className="flex min-w-[20px] flex-1 flex-col items-center gap-1.5"
                       >
-                        <span className="font-mono text-[10px] tabular-nums text-muted">
+                        <span className="text-[11px] tabular-nums text-muted">
                           {day.disciplineScore}
                         </span>
                         <div className="flex h-32 w-full items-end rounded-md bg-surface-muted/60 p-0.5">
@@ -298,7 +298,7 @@ export function ReportsWorkspace({
                             style={{ height: `${heightPct}%` }}
                           />
                         </div>
-                        <span className="font-mono text-[10px] tabular-nums text-muted">
+                        <span className="text-[11px] tabular-nums text-muted">
                           {day.date.slice(5)}
                         </span>
                       </div>
@@ -372,7 +372,7 @@ export function ReportsWorkspace({
                             {item.title}
                           </span>
                         </div>
-                        <div className="flex shrink-0 items-center gap-3 font-mono text-xs tabular-nums">
+                        <div className="flex shrink-0 items-center gap-3 text-xs tabular-nums">
                           <span className="inline-flex items-center gap-1 text-warning">
                             <Flame className="h-3 w-3" />
                             {item.currentStreak}
@@ -419,7 +419,7 @@ export function ReportsWorkspace({
                           <span className="font-medium capitalize text-foreground">
                             {cat.category}
                           </span>
-                          <span className="font-mono tabular-nums text-foreground-secondary">
+                          <span className="tabular-nums text-foreground-secondary">
                             {cat.completedCount}
                           </span>
                         </div>

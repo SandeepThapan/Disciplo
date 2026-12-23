@@ -34,9 +34,6 @@ export function ProfileSettingsForm({
   const [dayStartHour, setDayStartHour] = useState(
     String(initialProfile?.dayStartHour ?? 0)
   );
-  const [dailyFocusGoalMinutes, setDailyFocusGoalMinutes] = useState(
-    String(initialProfile?.dailyFocusGoalMinutes ?? 120)
-  );
   const [themePreference, setThemePreference] = useState<ThemePreference>(
     initialProfile?.themePreference ?? preference
   );
@@ -62,7 +59,6 @@ export function ProfileSettingsForm({
         username: username.trim() || null,
         timezone,
         dayStartHour: Number(dayStartHour),
-        dailyFocusGoalMinutes: Number(dailyFocusGoalMinutes),
         themePreference,
       });
 
@@ -89,18 +85,18 @@ export function ProfileSettingsForm({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
           Profile &amp; Settings
         </h1>
         <p className="mt-1 text-sm text-foreground-secondary">
-          Manage your personal identity, timezone, and daily discipline targets.
+          Your name, timezone and appearance.
         </p>
       </div>
 
       <Card>
         <CardHeader
           title="Personal Profile"
-          description="Your display details and timezone used for streak & routine boundaries."
+          description="Your display details and the timezone that decides when your day starts."
         />
 
         {errorMessage ? (
@@ -155,7 +151,7 @@ export function ProfileSettingsForm({
                 id="timezone"
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="flex h-11 w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {!COMMON_TIMEZONES.includes(
                   timezone as (typeof COMMON_TIMEZONES)[number]
@@ -183,19 +179,6 @@ export function ProfileSettingsForm({
               onChange={(e) => setDayStartHour(e.target.value)}
               hint="Hour when your logical day resets (e.g. 4 for 4:00 AM)."
               error={fieldErrors.dayStartHour?.[0]}
-            />
-
-            <Input
-              label="Daily Focus Goal (minutes)"
-              name="dailyFocusGoalMinutes"
-              type="number"
-              min={15}
-              max={720}
-              step={15}
-              value={dailyFocusGoalMinutes}
-              onChange={(e) => setDailyFocusGoalMinutes(e.target.value)}
-              hint="Target deep work minutes per day (15–720)."
-              error={fieldErrors.dailyFocusGoalMinutes?.[0]}
             />
           </div>
 

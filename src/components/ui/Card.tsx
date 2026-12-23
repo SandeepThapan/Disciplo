@@ -9,11 +9,15 @@ export function Card({
   interactive?: boolean;
   children: React.ReactNode;
 }) {
+  // Tailwind can't resolve conflicting paddings by class order, so the default
+  // only applies when the caller doesn't set its own.
+  const padding = /(^|\s)p-\d/.test(className) ? '' : 'p-4 sm:p-6';
+
   return (
     <div
-      className={`rounded-2xl border border-border bg-surface p-6 shadow-sm shadow-black/[0.02] dark:shadow-none transition-all duration-200 ${
+      className={`rounded-2xl border border-border bg-surface ${padding} ${
         interactive
-          ? 'hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md hover:shadow-black/[0.04]'
+          ? 'transition-colors hover:border-border-strong'
           : ''
       } ${className}`}
     >

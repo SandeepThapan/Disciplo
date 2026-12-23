@@ -17,7 +17,9 @@ const OPTIONS: Array<{
 
 export function ThemeToggle({
   onSelect,
+  iconOnly = false,
 }: {
+  iconOnly?: boolean;
   onSelect?: (theme: ThemePreference) => void;
 }) {
   const { preference, setPreference } = useTheme();
@@ -26,7 +28,7 @@ export function ThemeToggle({
     <div
       role="group"
       aria-label="Theme preference"
-      className="inline-flex items-center rounded-lg border border-border bg-surface-muted p-0.5"
+      className="segmented"
     >
       {OPTIONS.map(({ value, label, icon: Icon }) => {
         const active = preference === value;
@@ -34,18 +36,21 @@ export function ThemeToggle({
           <button
             key={value}
             type="button"
+            aria-pressed={active}
+            aria-label={label}
+            title={iconOnly ? label : undefined}
             onClick={() => {
               setPreference(value);
               onSelect?.(value);
             }}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
               active
                 ? 'bg-surface text-foreground shadow-sm'
                 : 'text-foreground-secondary hover:text-foreground'
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
-            <span>{label}</span>
+            {iconOnly ? null : <span>{label}</span>}
           </button>
         );
       })}

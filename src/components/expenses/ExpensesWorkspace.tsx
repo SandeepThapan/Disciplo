@@ -376,12 +376,11 @@ export function ExpensesWorkspace({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Expenses &amp; Splitwise
+          <h1 className="text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
+            Expenses
           </h1>
           <p className="mt-1 text-sm text-foreground-secondary">
-            Manage group expenses, direct friend splits, simplified balances,
-            and settlements.
+            What you spent, and who owes whom.
           </p>
         </div>
 
@@ -457,12 +456,12 @@ export function ExpensesWorkspace({
       </div>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="stat-grid grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Total Spent ({primaryLedger.currency})
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-foreground">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
             {formatCurrency(
               primaryLedger.totalSpentCents,
               primaryLedger.currency
@@ -471,10 +470,10 @@ export function ExpensesWorkspace({
         </Card>
 
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             You Are Owed
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-success">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-success">
             {formatCurrency(
               primaryLedger.youOwedCents,
               primaryLedger.currency
@@ -483,10 +482,10 @@ export function ExpensesWorkspace({
         </Card>
 
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             You Owe
           </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-danger">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-danger">
             {formatCurrency(
               primaryLedger.youOweCents,
               primaryLedger.currency
@@ -495,11 +494,11 @@ export function ExpensesWorkspace({
         </Card>
 
         <Card className="p-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+          <p className="text-xs font-medium text-foreground-secondary sm:text-[13px]">
             Your Net Balance
           </p>
           <p
-            className={`mt-2 font-mono text-2xl font-semibold tabular-nums ${
+            className={`mt-2 text-2xl font-semibold tabular-nums ${
               primaryLedger.yourNetCents >= 0 ? 'text-success' : 'text-danger'
             }`}
           >
@@ -580,7 +579,7 @@ export function ExpensesWorkspace({
           {/* Incoming Requests */}
           {incomingRequests.length > 0 ? (
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+              <p className="text-[13px] font-semibold text-accent">
                 Incoming Requests ({incomingRequests.length})
               </p>
               <div className="space-y-2">
@@ -631,7 +630,7 @@ export function ExpensesWorkspace({
 
           {/* Accepted Friends */}
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+            <p className="text-[13px] font-semibold text-foreground-secondary">
               Accepted Friends ({acceptedFriends.length})
             </p>
             {acceptedFriends.length === 0 ? (
@@ -660,7 +659,7 @@ export function ExpensesWorkspace({
           {/* Outgoing Requests */}
           {outgoingRequests.length > 0 ? (
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+              <p className="text-[13px] font-semibold text-foreground-secondary">
                 Sent Requests ({outgoingRequests.length})
               </p>
               <div className="flex flex-wrap gap-2">
@@ -674,7 +673,7 @@ export function ExpensesWorkspace({
                       {req.recipientName || req.recipientEmail}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${
                         req.status === 'accepted'
                           ? 'bg-success-subtle text-success'
                           : req.status === 'declined'
@@ -846,7 +845,7 @@ export function ExpensesWorkspace({
                         <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted" />
                         <span className="truncate">{debt.to}</span>
                       </p>
-                      <p className="font-mono text-xs font-semibold tabular-nums text-warning">
+                      <p className="text-xs font-semibold tabular-nums text-warning">
                         {formatCurrency(debt.amountCents, debt.currency)}
                       </p>
                     </div>
@@ -924,7 +923,7 @@ export function ExpensesWorkspace({
                             {expense.paidByName}
                           </strong>{' '}
                           paid{' '}
-                          <span className="font-mono font-semibold tabular-nums text-foreground">
+                          <span className="font-semibold tabular-nums text-foreground">
                             {formatCurrency(
                               expense.amountCents,
                               expense.currency
@@ -950,7 +949,7 @@ export function ExpensesWorkspace({
                       {splits.map((s) => (
                         <span
                           key={s.id}
-                          className="rounded-md border border-border bg-surface-muted/60 px-2 py-0.5 font-mono text-[11px] tabular-nums text-foreground-secondary"
+                          className="rounded-md border border-border bg-surface-muted/60 px-2 py-0.5 text-[11px] tabular-nums text-foreground-secondary"
                         >
                           {s.participantName}:{' '}
                           {formatCurrency(s.shareCents, expense.currency)}
@@ -969,7 +968,7 @@ export function ExpensesWorkspace({
                   <div>
                     <p className="text-sm font-medium text-foreground">
                       Settlement: {s.fromName} paid {s.toName}{' '}
-                      <span className="font-mono font-semibold tabular-nums text-success">
+                      <span className="font-semibold tabular-nums text-success">
                         {formatCurrency(s.amountCents, s.currency)}
                       </span>
                     </p>

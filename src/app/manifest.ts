@@ -2,16 +2,16 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Disciplo — Habit & Routine OS',
+    name: 'Disciplo',
     short_name: 'Disciplo',
     description:
-      'Build unbreakable habits, structured daily routines, deep focus, and expense tracking.',
+      'Track your daily activity, notes and expenses, and chat privately.',
     start_url: '/dashboard',
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#F8FAFC',
-    theme_color: '#4F46E5',
+    background_color: '#F8F3EC',
+    theme_color: '#7B4A2B',
     categories: ['productivity', 'lifestyle', 'utilities'],
     icons: [
       {
@@ -35,21 +35,21 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: 'Today Dashboard',
+        name: 'Today',
         short_name: 'Today',
         url: '/dashboard',
         icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }],
       },
       {
-        name: 'Focus Timer',
-        short_name: 'Focus',
-        url: '/focus',
+        name: 'Notes',
+        short_name: 'Notes',
+        url: '/notes',
         icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }],
       },
       {
-        name: 'Habits',
-        short_name: 'Habits',
-        url: '/habits',
+        name: 'Expenses',
+        short_name: 'Expenses',
+        url: '/expenses',
         icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }],
       },
     ],
